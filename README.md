@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.jpg" alt="Fritz Autopilot" width="100%">
+  <img src=".github/assets/banner.jpg" alt="Fritz Autopilot" width="100%">
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
 Fritz gebruikt alleen wat de League-client zelf aanbiedt. Geen geheugen, niets in de game.
 
 <p align="center">
-  <img src="assets/champions.jpg" alt="Akali, Xayah, Miss Fortune en Ahri" width="100%">
+  <img src=".github/assets/champions.jpg" alt="Akali, Xayah, Miss Fortune en Ahri" width="100%">
 </p>
 
 ## Installatie
@@ -31,7 +31,7 @@ Fritz gebruikt alleen wat de League-client zelf aanbiedt. Geen geheugen, niets i
 2. Clone deze repository, bijvoorbeeld met [GitHub Desktop](https://desktop.github.com/).
 3. Start **`Fritz starten.bat`**. Het dashboard opent op `http://127.0.0.1:8765`.
 
-Instellingen, games en LP staan lokaal in `gegevens/` en worden niet gedeeld. Volledige uitleg: [LEESMIJ](LEESMIJ%20-%20Fritz%20installeren%20en%20overzetten.txt).
+Instellingen, games en LP staan lokaal in `gegevens/` en worden niet gedeeld. Na de eerste start staat er een uitgebreide LEESMIJ in de map, met uitleg over instellen, updaten en overzetten naar een andere pc.
 
 ## Ontwikkeling
 
