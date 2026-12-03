@@ -17,5 +17,8 @@ __pycache__/
 Thumbs.db
 desktop.ini
 
+# Uitleg: die schrijft Fritz bij elke start zelf in de map
+LEESMIJ - Fritz installeren en overzetten.txt
+
 # Lokale geheimen, mocht je die ooit toevoegen
 .env
