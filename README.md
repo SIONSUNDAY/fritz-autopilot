@@ -1,58 +1,48 @@
-<div align="center">
+<p align="center">
+  <img src="assets/banner.jpg" alt="Fritz Autopilot" width="100%">
+</p>
 
-<img src="assets/fritz.png" alt="Fritz Autopilot" width="160">
-
-# Fritz Autopilot
-
-**Je hulpje naast de League-client: accepteren, bannen, picken en alles klaarzetten — terwijl jij je drinken pakt.**
-
-<br>
-
-<img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Sion_0.jpg" alt="Sion" width="150">
-<img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Udyr_0.jpg" alt="Udyr" width="150">
-<img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Volibear_0.jpg" alt="Volibear" width="150">
-<img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Rammus_0.jpg" alt="Rammus" width="150">
-
-</div>
+<p align="center">
+  <b>Automatische champ select voor de League-client.</b><br>
+  Match accepteren, bannen, picken, runes en een live dashboard: geregeld voordat jij erbij bent.
+</p>
 
 ---
 
-## ⚡ Wat doet Fritz?
+## Functies
 
-| | |
+| Functie | Wat Fritz doet |
 |---|---|
-| ✅ **Match accepteren** | Fritz klikt op *Accept* zodra je game gevonden is. |
-| 🚫 **Bannen en picken** | Volgens jouw eigen lijsten per rol, op het juiste moment in champ select. |
-| 📜 **Runes, spells en items** | Rune page, summoner spells en een item set staan klaar voor je champion. |
-| 📊 **Live dashboard** | Zie tijdens je game hoe het ervoor staat, plus je statistieken en LP-verloop. |
-| 🔔 **Discord-meldingen** | Optioneel een bericht in je eigen Discord-kanaal. |
+| **Auto-accept** | Accepteert je match zodra die gevonden is. |
+| **Bans en picks** | Bant en pickt per rol volgens je eigen lijsten, op het juiste moment. |
+| **Runes, spells, items** | Zet rune page, summoner spells en item set klaar voor je champion. |
+| **Live dashboard** | Toont je game, statistieken en LP-verloop. |
+| **Discord** | Optionele meldingen in je eigen kanaal. |
 
-Fritz leest alleen wat de League-client zelf aanbiedt: niets in het geheugen, niets in de game zelf.
+Fritz gebruikt alleen wat de League-client zelf aanbiedt. Geen geheugen, niets in de game.
 
-## 🚀 Installeren
+<p align="center">
+  <img src="assets/champions.jpg" alt="Akali, Xayah, Miss Fortune en Ahri" width="100%">
+</p>
 
-1. Installeer [Python](https://www.python.org/downloads/) (3.10 of nieuwer) en vink **Add python.exe to PATH** aan.
-2. Haal deze repository binnen, bijvoorbeeld met [GitHub Desktop](https://desktop.github.com/).
-3. Dubbelklik op **`Fritz starten.bat`**. Het dashboard opent vanzelf (of ga naar http://127.0.0.1:8765).
+## Installatie
 
-Meer uitleg staat in [`LEESMIJ - Fritz installeren en overzetten.txt`](LEESMIJ%20-%20Fritz%20installeren%20en%20overzetten.txt).
+1. Installeer [Python 3.10+](https://www.python.org/downloads/) met **Add python.exe to PATH** aangevinkt.
+2. Clone deze repository, bijvoorbeeld met [GitHub Desktop](https://desktop.github.com/).
+3. Start **`Fritz starten.bat`**. Het dashboard opent op `http://127.0.0.1:8765`.
 
-> Je eigen instellingen, games en LP staan in de map `gegevens` op je eigen pc. Die gaat **niet** mee naar GitHub.
+Instellingen, games en LP staan lokaal in `gegevens/` en worden niet gedeeld. Volledige uitleg: [LEESMIJ](LEESMIJ%20-%20Fritz%20installeren%20en%20overzetten.txt).
 
-## 🧪 Live en test
+## Ontwikkeling
 
-| Branch | Map op je pc | Dashboard |
-|---|---|---|
-| `main` — **live** | `C:\AutoAccept\AutoAccept-live` | http://127.0.0.1:8765 |
-| `test-...` — **test** (één per persoon) | `C:\AutoAccept\AutoAccept-test` | http://127.0.0.1:8766 · met **TEST** in beeld |
+| Omgeving | Branch | Map | Dashboard |
+|---|---|---|---|
+| **Live** | `main` | `C:\AutoAccept\AutoAccept-live` | poort 8765 |
+| **Test** | `test-<naam>` | `C:\AutoAccept\AutoAccept-test` | poort 8766, label **TEST** |
 
-Een kopie in een map met *test* in de naam draait vanzelf als testversie, zodat hij de live-versie niet in de weg zit.
+Een map met *test* in de naam draait automatisch als testversie, naast live.
 
-**Zo gaat een wijziging live**
-
-1. Wijzigen en testen op je eigen testbranch.
-2. Tevreden? Open een **pull request** van je testbranch naar `main` en merge hem.
-3. Iedereen klikt in GitHub Desktop bij zijn live-map op **Pull origin** en start Fritz opnieuw.
+**Release:** wijzigen en testen op je testbranch → pull request naar `main` → merge → **Pull origin** in je live-map en Fritz herstarten.
 
 ---
 
