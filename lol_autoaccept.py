@@ -104,6 +104,13 @@ APP_DIR = Path(__file__).resolve().parent
 DATA_DIR = APP_DIR / "gegevens"
 SYS_DIR = APP_DIR / "systeem"
 DIAG_DIR = SYS_DIR / "diagnose"
+# ---- Testomgeving ---------------------------------------------------------------
+# Staat deze kopie in een map met "test" in de naam (bijv. C:\AutoAccept-test), of start je met --test,
+# dan draait Fritz als testversie: eigen dashboard-poort, eigen taakbalk-groep, geen bureaublad-
+# snelkoppeling en "TEST" in de titel. Zo kan een testversie de live-versie niet afsluiten of overnemen.
+IS_TEST = "test" in APP_DIR.name.lower() or "--test" in sys.argv
+if IS_TEST:
+    UI_PORT = 8766
 _LAYOUT_MOVES = [("dashboard_settings.json", DATA_DIR), ("fritz_games.json", DATA_DIR), ("fritz_lp.json", DATA_DIR),
                  ("champion_roles_cache.json", SYS_DIR), ("champion_roles_opgg.json", SYS_DIR),
                  ("fritz_autopilot.ico", SYS_DIR), ("fritz_cache", SYS_DIR / "cache"),
@@ -13974,7 +13981,11 @@ class DashboardHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         path, _, query = self.path.partition("?")
         if path == "/":
-            html = (DASHBOARD_HTML.replace("__TOKEN__", UI_TOKEN).replace("__VERSION__", APP_VERSION)
+            page = DASHBOARD_HTML
+            if IS_TEST:
+                page = (page.replace("<title>Fritz Autopilot</title>", "<title>Fritz Autopilot TEST</title>")
+                        .replace("Vibecode beta v__VERSION__", "Vibecode beta v__VERSION__ · TEST"))
+            html = (page.replace("__TOKEN__", UI_TOKEN).replace("__VERSION__", APP_VERSION)
                     .replace("__LANG__", LANG).replace("__LANGS__", json.dumps(LANGUAGES))
                     .replace("__I18N__", json.dumps(I18N.get(LANG) or {}, ensure_ascii=False).replace("</", "<\\/"))
                     .replace("__TRKEYS__", json.dumps(UI_TEMPLATES, ensure_ascii=False))
@@ -14333,7 +14344,7 @@ def make_ico(png):
 # Windows groepeert taakbalkknoppen op "AppUserModelID". Het dashboard is een Edge-venster en
 # kreeg daardoor een eigen knop naast je vastgezette Fritz-icoon. Hieronder krijgen zowel de
 # snelkoppeling als het venster hetzelfde ID, plus het icoon en de opdracht om Fritz te starten.
-APP_ID = "FritzAutopilot.Dashboard"
+APP_ID = "FritzAutopilot.Test" if IS_TEST else "FritzAutopilot.Dashboard"
 
 
 def app_paths():
@@ -14465,7 +14476,7 @@ def ensure_shortcut():
     dan worden de bureaublad-snelkoppeling en een vastgezet Fritz-icoon op de taakbalk vanzelf
     bijgewerkt. (Gooi je de snelkoppeling zelf weg, dan blijft hij weg zolang de map hetzelfde is.)
     """
-    if os.name != "nt":
+    if os.name != "nt" or IS_TEST:          # de testversie laat de snelkoppeling van live met rust
         return
     try:
         exe, here, ico = app_paths()
