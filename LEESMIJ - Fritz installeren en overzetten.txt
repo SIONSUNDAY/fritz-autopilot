@@ -1,0 +1,101 @@
+FRITZ AUTOPILOT - installeren, gebruiken en overzetten
+========================================================
+
+Fritz is een hulpje naast de League of Legends-client: hij accepteert je match, bant en pickt
+volgens jouw lijsten, zet runes, spells en een item set klaar en laat in een dashboard live
+zien hoe je game ervoor staat. Fritz leest alleen wat de client zelf aanbiedt (geen geheugen,
+niets in de game zelf).
+
+
+WAT STAAT WAAR
+--------------
+  Fritz starten.bat      Dubbelklik hierop om Fritz te starten.
+  lol_autoaccept.py      Fritz zelf (bij een update vervang je alleen dit bestand).
+  LEESMIJ ... .txt       Deze uitleg.
+
+  gegevens\             JOUW GEGEVENS - neem deze map altijd mee:
+                           dashboard_settings.json  alle instellingen (picks, bans, runes,
+                                                    playstyles, Discord, taal, ...)
+                           fritz_games.json         je gespeelde games (voor statistieken,
+                                                    je profiel en leren)
+                           fritz_lp.json            je LP-verloop
+  eigen_art\            Jouw eigen afbeeldingen en video's voor de banners (optioneel).
+  systeem\              Cache (splash art, video's) en diagnose-bestanden.
+                         Mag je gerust weggooien: Fritz maakt dit vanzelf opnieuw.
+
+
+INSTALLEREN OP EEN (NIEUWE) COMPUTER
+------------------------------------
+Nodig: Windows 10 of 11, League of Legends en Python (gratis).
+
+1. Python installeren
+   - Ga naar https://www.python.org/downloads/ en download de nieuwste versie
+     (3.10 of nieuwer).
+   - Zet in het eerste scherm van de installatie een vinkje bij
+     "Add python.exe to PATH" en klik op "Install Now".
+   - Extra pakketten zijn niet nodig.
+
+2. Fritz neerzetten
+   - Zet de map AutoAccept ergens neer, bijvoorbeeld C:\AutoAccept.
+     Een andere plek mag ook.
+
+3. Starten
+   - Dubbelklik op "Fritz starten.bat".
+   - Zegt Windows "Windows heeft uw pc beschermd"? Klik op "Meer info" en dan op
+     "Toch uitvoeren". Dat hoeft maar één keer.
+   - Fritz zet zelf een snelkoppeling "Fritz Autopilot" (met bliksem-icoon) op je
+     bureaublad. Daarmee start je Fritz voortaan. Je kunt hem ook aan je taakbalk vastzetten.
+   - Het dashboard opent vanzelf als eigen venster. Gebeurt dat niet, open dan in je
+     browser: http://127.0.0.1:8765
+
+4. League starten
+   - Start de League-client (in elke volgorde). Fritz verbindt vanzelf; rechtsboven in het
+     dashboard staat dan "Verbonden met League".
+   - Fritz stoppen: knop "Stop app" rechtsboven, of het dashboardvenster sluiten.
+
+
+EERSTE KEER INSTELLEN (optioneel)
+---------------------------------
+  Instellingen > Algemeen     Pick- en banlijst per rol, summoner spells, Discord-meldingen.
+  Instellingen > Champions    Rune pages en playstyles per champion en rol.
+  Overzicht                   Snelle schakelaars (accept, bans, picks, runes, build,
+                              Discord) en je queue starten met je twee rollen.
+  Taalknop (rechtsboven)      Nederlands of English.
+
+
+FRITZ OVERZETTEN NAAR EEN NIEUWE COMPUTER
+-----------------------------------------
+1. Op de oude computer: stop Fritz (knop "Stop app").
+2. Kopieer de hele map AutoAccept naar een USB-stick, OneDrive, Google Drive of iets
+   dergelijks. Wil je het klein houden? Dan heb je alleen dit nodig:
+      Fritz starten.bat, lol_autoaccept.py, de map gegevens en (als je die gebruikt)
+      de map eigen_art.
+   De map systeem hoef je niet mee te nemen.
+3. Op de nieuwe computer: installeer Python (zie hierboven, stap 1), zet de map neer en
+   dubbelklik op "Fritz starten.bat". Al je instellingen, games en LP zijn er
+   meteen weer. De snelkoppeling op het bureaublad maakt Fritz vanzelf opnieuw.
+   Discord-meldingen werken ook meteen weer: de webhook staat in je instellingen.
+
+
+UPDATEN
+-------
+Vervang alleen lol_autoaccept.py door de nieuwe versie (eerst Fritz stoppen) en start
+Fritz opnieuw. Je gegevens blijven gewoon staan.
+
+
+BACK-UP
+-------
+Kopieer af en toe de map gegevens naar een veilige plek. Daar staat alles wat van jou is.
+
+
+PROBLEMEN?
+----------
+- Er gebeurt niets als je op "Fritz starten.bat" klikt:
+  Python ontbreekt of staat niet in PATH. Installeer Python opnieuw met het vinkje
+  "Add python.exe to PATH". Werkt het daarna nog niet: open een opdrachtprompt in deze map
+  en typ:  py lol_autoaccept.py   Dan zie je de foutmelding.
+- Er staat een foutmelding in systeem\diagnose\autopilot_fout.txt? Stuur die mee als je hulp vraagt.
+- Het dashboard blijft leeg of grijs: ga naar http://127.0.0.1:8765 in je browser.
+- Splash art of video's laden niet: gooi de map systeem weg en start Fritz opnieuw.
+- Fritz "ziet" League niet: start de League-client opnieuw. Fritz zoekt elke paar seconden
+  opnieuw.

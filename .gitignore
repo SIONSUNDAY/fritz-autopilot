@@ -1,0 +1,21 @@
+# Fritz Autopilot - wat NIET naar GitHub gaat
+
+# Persoonlijke gegevens: instellingen (met Discord-webhook!), games en LP.
+# Iedereen heeft zijn eigen map 'gegevens' op zijn eigen pc.
+gegevens/
+
+# Cache en diagnose: maakt Fritz vanzelf opnieuw
+systeem/
+
+# Eigen afbeeldingen/video's voor de banners (persoonlijk en groot)
+eigen_art/
+
+# Python- en Windows-rommel
+__pycache__/
+*.pyc
+*.log
+Thumbs.db
+desktop.ini
+
+# Lokale geheimen, mocht je die ooit toevoegen
+.env
